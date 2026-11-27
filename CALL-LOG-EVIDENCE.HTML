@@ -1,0 +1,691 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supplementary Relationship Evidence</title>
+
+<style>
+:root {
+    --navy:#101e35;
+    --blue:#24466d;
+    --gold:#c7a66a;
+    --bg:#f4f6fa;
+    --text:#29384d;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+html {scroll-behavior:smooth}
+
+body {
+    font-family:Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.75;
+}
+
+.background {
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    z-index:-1;
+    pointer-events:none;
+}
+
+.orb {
+    position:absolute;
+    width:300px;
+    height:300px;
+    border-radius:50%;
+    filter:blur(85px);
+    opacity:.15;
+    animation:float 12s infinite alternate ease-in-out;
+}
+
+.orb.one {background:#b8a0d8;top:5%;left:-100px}
+.orb.two {background:#d9b875;bottom:5%;right:-100px}
+
+@keyframes float {
+    to {transform:translate(65px,55px) scale(1.2)}
+}
+
+nav {
+    background:var(--navy);
+    padding:17px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:20;
+}
+
+.brand {
+    color:white;
+    font-weight:bold;
+    letter-spacing:1px;
+}
+
+.brand span {color:var(--gold)}
+
+nav a {
+    color:#e6eaf0;
+    text-decoration:none;
+    font-size:13px;
+    margin-left:17px;
+}
+
+nav a:hover {color:var(--gold)}
+
+.hero {
+    background:
+    radial-gradient(circle at 80% 20%,#405779 0%,transparent 35%),
+    linear-gradient(135deg,#101e35,#24466d);
+    color:white;
+    text-align:center;
+    padding:95px 20px;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero-content {
+    animation:reveal 1.2s ease both;
+}
+
+.eyebrow {
+    color:var(--gold);
+    letter-spacing:4px;
+    font-size:12px;
+    margin-bottom:18px;
+}
+
+.hero h1 {
+    font-family:Georgia,serif;
+    font-weight:normal;
+    font-size:clamp(30px,5vw,48px);
+    margin-bottom:15px;
+}
+
+.hero p {color:#dce5ef}
+
+@keyframes reveal {
+    from {opacity:0;transform:translateY(30px)}
+    to {opacity:1;transform:translateY(0)}
+}
+
+.container {
+    max-width:1000px;
+    margin:45px auto;
+    padding:0 20px;
+}
+
+.section {
+    background:white;
+    border:1px solid #e4e9f0;
+    border-radius:15px;
+    padding:32px;
+    margin-bottom:25px;
+    box-shadow:0 7px 25px rgba(16,30,53,.045);
+}
+
+.section h2 {
+    font-family:Georgia,serif;
+    font-weight:normal;
+    color:var(--navy);
+    font-size:23px;
+    margin-bottom:12px;
+}
+
+.line {
+    height:3px;
+    width:50px;
+    background:var(--gold);
+    margin-bottom:22px;
+}
+
+.section p {margin-bottom:13px}
+
+.section ul {
+    padding-left:22px;
+    margin:14px 0;
+}
+
+.section li {margin-bottom:10px}
+
+.summary {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.stat {
+    background:white;
+    border:1px solid #e4e9f0;
+    border-radius:12px;
+    text-align:center;
+    padding:22px 10px;
+    transition:.3s;
+}
+
+.stat:hover {
+    transform:translateY(-6px);
+    box-shadow:0 10px 20px #101e3512;
+}
+
+.stat strong {
+    display:block;
+    color:var(--navy);
+    font-family:Georgia,serif;
+    font-size:30px;
+}
+
+.stat span {font-size:12px;color:#758397}
+
+.notice {
+    background:#f8f4eb;
+    border-left:4px solid var(--gold);
+    border-radius:5px;
+    padding:17px;
+    margin-top:18px;
+}
+
+/* VIDEO CARDS */
+
+.video-card {
+    border:1px solid #e2e8f0;
+    background:#fbfcfe;
+    padding:23px;
+    border-radius:12px;
+    margin-top:20px;
+    transition:.35s;
+}
+
+.video-card:hover {
+    transform:translateY(-4px);
+    border-color:var(--gold);
+    box-shadow:0 10px 25px #101e3510;
+}
+
+.video-card h3 {
+    color:var(--navy);
+    font-size:18px;
+}
+
+.video-date {
+    font-size:13px;
+    color:#758397;
+    margin-bottom:15px;
+}
+
+video {
+    width:100%;
+    max-height:420px;
+    background:#101e35;
+    border-radius:9px;
+    display:block;
+    margin-bottom:15px;
+}
+
+.watch {
+    display:inline-block;
+    background:var(--navy);
+    color:white;
+    text-decoration:none;
+    padding:10px 18px;
+    border-radius:6px;
+    font-size:13px;
+    transition:.3s;
+}
+
+.watch:hover {
+    background:var(--blue);
+    transform:scale(1.03);
+}
+
+/* PDF */
+
+.pdf-card {
+    display:flex;
+    align-items:center;
+    gap:18px;
+    background:#f8f9fc;
+    border:1px solid #e2e8f0;
+    border-radius:12px;
+    padding:23px;
+    margin-top:20px;
+}
+
+.pdf-icon {font-size:40px}
+
+.pdf-card h3 {color:var(--navy)}
+
+.pdf-card p {
+    font-size:13px;
+    color:#758397;
+    margin:5px 0 12px;
+}
+
+/* DECLARATION */
+
+.declaration {
+    background:#f8f4eb;
+    border:1px solid #e8dfcc;
+    border-radius:10px;
+    padding:25px;
+}
+
+.reveal {
+    opacity:0;
+    transform:translateY(25px);
+    transition:opacity .8s,transform .8s;
+}
+
+.reveal.visible {
+    opacity:1;
+    transform:translateY(0);
+}
+
+footer {
+    background:var(--navy);
+    text-align:center;
+    padding:35px 15px;
+    color:#d5dfeb;
+    font-size:13px;
+}
+
+footer strong {
+    color:var(--gold);
+    display:block;
+    font-family:Georgia,serif;
+    font-size:19px;
+    margin-bottom:8px;
+}
+
+@media(max-width:650px) {
+    nav {padding:15px;flex-wrap:wrap;gap:10px}
+    nav a {margin-left:8px;font-size:11px}
+    .container {padding:0 13px}
+    .section {padding:22px 17px}
+    .summary {grid-template-columns:1fr}
+    .hero {padding:65px 15px}
+    .pdf-card {align-items:flex-start}
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        animation:none!important;
+        transition:none!important;
+        scroll-behavior:auto!important;
+    }
+    .reveal {opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+</div>
+
+<nav>
+    <div class="brand">RELATIONSHIP <span>EVIDENCE</span></div>
+    <div>
+        <a href="#introduction">Introduction</a>
+        <a href="#videos">Videos</a>
+        <a href="#network">PDF Records</a>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="hero-content">
+        <div class="eyebrow">SUPPLEMENTARY VISA EVIDENCE</div>
+        <h1>Our Genuine Relationship</h1>
+        <p>Supplementary Communication Evidence in Support of Our Visa Application</p>
+    </div>
+</header>
+
+<main class="container">
+
+<div class="summary reveal">
+    <div class="stat">
+        <strong>05</strong>
+        <span>Video Recordings</span>
+    </div>
+    <div class="stat">
+        <strong>01</strong>
+        <span>SIM Network PDF</span>
+    </div>
+    <div class="stat">
+        <strong>2025–26</strong>
+        <span>Evidence Period</span>
+    </div>
+</div>
+
+<!-- INTRODUCTION -->
+
+<section class="section reveal" id="introduction">
+    <h2>1. Introduction</h2>
+    <div class="line"></div>
+
+    <p>
+        We have created this website to provide supplementary
+        evidence demonstrating the genuineness and continuity
+        of our relationship.
+    </p>
+
+    <p>
+        We wish to present additional information about our
+        regular communication, particularly our telephone
+        calls, including standard mobile calls and WhatsApp calls.
+    </p>
+
+    <p>
+        This website brings together our mobile phone
+        call-history recordings and the available SIM network
+        call records in one accessible location.
+    </p>
+</section>
+
+<!-- VIDEO EXPLANATION -->
+
+<section class="section reveal">
+    <h2>2. Explanation of the Video Recordings</h2>
+    <div class="line"></div>
+
+    <p>
+        We originally had one complete video recording
+        showing our mobile phone call history. However,
+        the original recording exceeded the permitted
+        file-size limit of 25 MB.
+    </p>
+
+    <p>
+        As a result, we divided the original recording
+        into five separate video files to enable us to
+        provide the available evidence in manageable parts.
+    </p>
+
+    <ul>
+        <li>All five files are sections of the original recording.</li>
+        <li>Each part covers a specified date range.</li>
+        <li>The recordings are arranged chronologically.</li>
+        <li>All five parts should be considered together.</li>
+    </ul>
+
+    <div class="notice">
+        <strong>File-size clarification:</strong>
+        The recording was divided into five files because
+        the original exceeded the 25 MB file-size allowance.
+    </div>
+</section>
+
+<!-- FIVE VIDEOS -->
+
+<section class="section reveal" id="videos">
+    <h2>3. Mobile Phone Call History – Five Video Parts</h2>
+    <div class="line"></div>
+
+    <p>
+        The following recordings show the available call
+        history directly from our iPhone. Each recording
+        covers a specific period.
+    </p>
+
+    <!-- PART 1 -->
+    <div class="video-card">
+        <h3>Part 1 – Call History</h3>
+        <div class="video-date">
+            18 December 2025 – 15 March 2026
+        </div>
+
+        <video controls preload="metadata" playsinline>
+            <source src="https://raw.githubusercontent.com/sawantritu/SupportDoc/main/PART1.mp4" type="video/mp4">
+            Your browser does not support video playback.
+        </video>
+
+        <a class="watch"
+           href="https://github.com/sawantritu/SupportDoc/blob/main/PART1.mp4?raw=1"
+           target="_blank" rel="noopener noreferrer">
+           Open Part 1
+        </a>
+    </div>
+
+    <!-- PART 2 -->
+    <div class="video-card">
+        <h3>Part 2 – Call History</h3>
+        <div class="video-date">
+            15 March 2026 – 14 June 2026
+        </div>
+
+        <video controls preload="metadata" playsinline>
+            <source src="https://raw.githubusercontent.com/sawantritu/SupportDoc/main/PART2.mp4" type="video/mp4">
+            Your browser does not support video playback.
+        </video>
+
+        <a class="watch"
+           href="https://github.com/sawantritu/SupportDoc/blob/main/PART2.mp4?raw=1"
+           target="_blank" rel="noopener noreferrer">
+           Open Part 2
+        </a>
+    </div>
+
+    <!-- PART 3 -->
+    <div class="video-card">
+        <h3>Part 3 – Call History</h3>
+        <div class="video-date">
+            14 June 2026 – 30 July 2026
+        </div>
+
+        <video controls preload="metadata" playsinline>
+            <source src="https://raw.githubusercontent.com/sawantritu/SupportDoc/main/PART3.mp4" type="video/mp4">
+            Your browser does not support video playback.
+        </video>
+
+        <a class="watch"
+           href="https://github.com/sawantritu/SupportDoc/blob/main/PART3.mp4?raw=1"
+           target="_blank" rel="noopener noreferrer">
+           Open Part 3
+        </a>
+    </div>
+
+    <!-- PART 4 -->
+    <div class="video-card">
+        <h3>Part 4 – Call History</h3>
+        <div class="video-date">
+            30 July 2026 – 13 September 2026
+        </div>
+
+        <video controls preload="metadata" playsinline>
+            <source src="https://raw.githubusercontent.com/sawantritu/SupportDoc/main/PART4.mp4" type="video/mp4">
+            Your browser does not support video playback.
+        </video>
+
+        <a class="watch"
+           href="https://github.com/sawantritu/SupportDoc/blob/main/PART4.mp4?raw=1"
+           target="_blank" rel="noopener noreferrer">
+           Open Part 4
+        </a>
+    </div>
+
+    <!-- PART 5 -->
+    <div class="video-card">
+        <h3>Part 5 – Call History</h3>
+        <div class="video-date">
+            13 September 2026 – 30 October 2026
+        </div>
+
+        <video controls preload="metadata" playsinline>
+            <source src="https://raw.githubusercontent.com/sawantritu/SupportDoc/main/PART5.mp4" type="video/mp4">
+            Your browser does not support video playback.
+        </video>
+
+        <a class="watch"
+           href="https://github.com/sawantritu/SupportDoc/blob/main/PART5.mp4?raw=1"
+           target="_blank" rel="noopener noreferrer">
+           Open Part 5
+        </a>
+    </div>
+</section>
+
+<!-- IPHONE CALL HISTORY -->
+
+<section class="section reveal">
+    <h2>4. Mobile Phone Call History Details</h2>
+    <div class="line"></div>
+
+    <ul>
+        <li>
+            Our iPhone call history displays both standard
+            mobile telephone calls and WhatsApp calls.
+        </li>
+        <li>
+            It therefore provides a broader picture of our
+            communication than the SIM network records alone.
+        </li>
+        <li>
+            The five video recordings show the available
+            call-history information directly from our phone.
+        </li>
+    </ul>
+</section>
+
+<!-- PDF NETWORK RECORDS -->
+
+<section class="section reveal" id="network">
+    <h2>5. SIM Card Network Call Records – PDF</h2>
+    <div class="line"></div>
+
+    <p>
+        We have also obtained the available call records
+        from our SIM card network provider. These records
+        are provided as one consolidated PDF document.
+    </p>
+
+    <ul>
+        <li>One PDF document has been provided.</li>
+        <li>It contains available records from 30 May 2026 onwards.</li>
+        <li>It shows standard mobile telephone calls only.</li>
+        <li>It does not include WhatsApp calls.</li>
+        <li>Earlier historical records have not been made
+            available to us through the provider's service.</li>
+    </ul>
+
+    <div class="pdf-card">
+        <div class="pdf-icon">📄</div>
+        <div>
+            <h3>SIM Network Call History</h3>
+            <p>One PDF document | From 30 May 2026 onwards</p>
+
+            <a class="watch"
+               href="https://github.com/sawantritu/SupportDoc/blob/main/CallLog.pdf"
+               target="_blank" rel="noopener noreferrer">
+                View CallLog.pdf
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- CLARIFICATION -->
+
+<section class="section reveal">
+    <h2>6. Important Clarification</h2>
+    <div class="line"></div>
+
+    <ul>
+        <li>
+            <strong>iPhone call history:</strong>
+            Shows both standard calls and WhatsApp calls.
+        </li>
+        <li>
+            <strong>SIM network PDF:</strong>
+            Shows standard mobile calls only.
+        </li>
+        <li>
+            <strong>Five video parts:</strong>
+            Sections of the original recording, divided
+            because of the 25 MB file-size restriction.
+        </li>
+        <li>
+            <strong>Network records:</strong>
+            One PDF containing available records
+            from 30 May 2026 onwards.
+        </li>
+    </ul>
+
+    <div class="notice">
+        We have included both sources of evidence
+        transparently so that the reviewing officer can
+        understand why the mobile phone call history
+        and SIM network records do not display exactly
+        the same information.
+    </div>
+</section>
+
+<!-- DECLARATION -->
+
+<section class="section reveal">
+    <h2>7. Declaration</h2>
+    <div class="line"></div>
+
+    <div class="declaration">
+        <p>
+            We confirm that the information and
+            supplementary evidence presented on this
+            website are provided honestly and in good
+            faith in support of our visa application.
+        </p>
+
+        <p>
+            We have made every reasonable effort to
+            obtain and present our available communication
+            records, despite the technical and historical
+            limitations explained above.
+        </p>
+
+        <p>
+            We respectfully request that the reviewing
+            officer considers all five mobile phone
+            video recordings together with the available
+            SIM network PDF document and our other
+            supporting evidence.
+        </p>
+
+        <p>Thank you for your time and consideration.</p>
+
+        <p style="margin-top:20px">
+            <strong>Kind regards,<br>The Applicants</strong>
+        </p>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <strong>Supplementary Relationship Evidence</strong>
+    Additional communication evidence submitted
+    in support of a visa application.
+</footer>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+    });
+}, {threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(item => {
+    observer.observe(item);
+});
+</script>
+
+</body>
+</html>
+
